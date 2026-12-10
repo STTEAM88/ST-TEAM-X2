@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST-TEAM-X2</title>
+  <title>ST-TEAM-X2 • COLOR SIGNAL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -33,57 +33,49 @@
       pointer-events: none;
     }
 
-    .solar-overlay {
+    .x2-bg-glow {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 18%, rgba(250, 204, 21, 0.2), transparent 46%),
-        radial-gradient(circle at 82% 80%, rgba(251, 146, 60, 0.22), transparent 46%),
-        linear-gradient(rgba(250, 204, 21, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(251, 146, 60, 0.045) 1px, transparent 1px);
+        radial-gradient(circle at 20% 15%, rgba(250, 204, 21, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(251, 146, 60, 0.24), transparent 45%),
+        linear-gradient(rgba(250, 204, 21, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251, 146, 60, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
       z-index: 2;
       pointer-events: none;
     }
 
-    /* Dhup-Thak Rhythmic Yellow-Orange Pulse */
     @keyframes dhupThak {
       0%, 100% {
-        transform: scale(1);
         box-shadow: 0 0 18px rgba(250, 204, 21, 0.72), 0 0 34px rgba(251, 146, 60, 0.48);
       }
-      25% {
-        transform: scale(1.018);
-        box-shadow: 0 0 28px rgba(251, 146, 60, 0.92), 0 0 48px rgba(250, 204, 21, 0.75);
+      35% {
+        box-shadow: 0 0 28px rgba(251, 146, 60, 0.95), 0 0 48px rgba(250, 204, 21, 0.78);
       }
-      50% {
-        transform: scale(0.992);
-        box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
-      }
-      75% {
-        transform: scale(1.015);
-        box-shadow: 0 0 26px rgba(250, 204, 21, 0.9), 0 0 44px rgba(234, 88, 12, 0.72);
+      70% {
+        box-shadow: 0 0 24px rgba(250, 204, 21, 0.9), 0 0 42px rgba(234, 88, 12, 0.7);
       }
     }
 
-    @keyframes yellowOrangeFlow {
+    @keyframes solarFlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes textSolarGlow {
+    @keyframes textPulseLight {
       0%, 100% {
         color: #facc15;
         text-shadow: 0 0 12px rgba(250, 204, 21, 0.9), 0 0 22px rgba(251, 146, 60, 0.65);
       }
       50% {
         color: #fb923c;
-        text-shadow: 0 0 15px rgba(251, 146, 60, 0.95), 0 0 26px rgba(250, 204, 21, 0.8);
+        text-shadow: 0 0 16px rgba(251, 146, 60, 0.95), 0 0 26px rgba(250, 204, 21, 0.85);
       }
     }
 
-    /* Floating Yellow-Orange ST Bubble */
+    /* Movable Floating ST TEAM Bubble */
     .x2-bubble {
       position: fixed;
       left: 0;
@@ -92,13 +84,14 @@
       height: 64px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #facc15, #fb923c, #f97316, #fde047, #facc15);
+      background: linear-gradient(135deg, #facc15, #fb923c, #ea580c, #fde047, #facc15);
       background-size: 300% 300%;
-      animation: yellowOrangeFlow 2.2s linear infinite, dhupThak 1.4s ease-in-out infinite;
+      animation: solarFlow 2.2s linear infinite, dhupThak 1.4s ease-in-out infinite;
       z-index: 300;
       touch-action: none;
       user-select: none;
       will-change: transform;
+      cursor: pointer;
     }
 
     .x2-bubble-inner {
@@ -119,38 +112,38 @@
       display: block;
     }
 
-    /* Distinct X2 Panel */
+    /* Movable Color-Trading X2 Panel */
     .x2-panel {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(308px, calc(100vw - 18px));
-      border-radius: 16px;
+      width: min(312px, calc(100vw - 16px));
+      border-radius: 18px;
       padding: 2.5px;
       background: linear-gradient(135deg, #facc15, #fb923c, #ea580c, #fde047, #facc15);
       background-size: 320% 320%;
-      animation: yellowOrangeFlow 2.6s linear infinite, dhupThak 1.6s ease-in-out infinite;
+      animation: solarFlow 2.6s linear infinite, dhupThak 1.6s ease-in-out infinite;
       z-index: 200;
       user-select: none;
       will-change: transform;
     }
 
-    .x2-panel-inner {
+    .x2-panel-body {
       background: rgba(11, 7, 4, 0.96);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 10px;
       color: #fffbeb;
       backdrop-filter: blur(8px);
     }
 
-    /* Top Header Bar */
-    .x2-top {
+    /* Drag Handle Header */
+    .x2-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(251, 146, 60, 0.16));
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.15), rgba(251, 146, 60, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.5);
       border-radius: 11px;
       padding: 6px 8px;
       margin-bottom: 8px;
@@ -158,7 +151,7 @@
       touch-action: none;
     }
 
-    .x2-top:active {
+    .x2-head:active {
       cursor: grabbing;
     }
 
@@ -192,21 +185,21 @@
       justify-content: center;
     }
 
-    .x2-brand-name {
+    .x2-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 11.5px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      animation: textSolarGlow 1.5s ease-in-out infinite;
+      animation: textPulseLight 1.5s ease-in-out infinite;
     }
 
-    .x2-controls {
+    .x2-head-right {
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
-    .x2-live-pill {
+    .x2-live {
       font-size: 9px;
       font-weight: 900;
       color: #fde047;
@@ -216,7 +209,7 @@
       border-radius: 6px;
     }
 
-    .x2-hide-btn {
+    .x2-hide {
       font-size: 9px;
       font-weight: 900;
       color: #fff7ed;
@@ -231,30 +224,30 @@
       display: none !important;
     }
 
-    /* Different Lock Screen Layout for X2 */
-    .x2-lock-wrap {
+    /* Key Screen */
+    .x2-lock {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: rgba(24, 13, 5, 0.88);
-      border: 1px dashed rgba(250, 204, 21, 0.55);
+      background: rgba(24, 13, 5, 0.9);
+      border: 1px solid rgba(250, 204, 21, 0.45);
       border-radius: 12px;
       padding: 10px;
     }
 
-    .x2-lock-banner {
+    .x2-lock-tag {
       text-align: center;
       font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
       letter-spacing: 1px;
       color: #fde047;
-      background: linear-gradient(90deg, rgba(234, 88, 12, 0.28), rgba(250, 204, 21, 0.22), rgba(234, 88, 12, 0.28));
+      background: rgba(234, 88, 12, 0.24);
       border-radius: 8px;
       padding: 6px;
     }
 
-    .x2-input-row {
+    .x2-key-wrap {
       display: flex;
       align-items: center;
       gap: 7px;
@@ -265,7 +258,7 @@
       padding: 0 10px;
     }
 
-    .x2-input {
+    .x2-key-in {
       width: 100%;
       border: none;
       background: transparent;
@@ -276,14 +269,14 @@
       outline: none;
     }
 
-    .x2-unlock-btn {
+    .x2-act-btn {
       width: 100%;
       border: none;
       border-radius: 10px;
       padding: 10px;
       background: linear-gradient(90deg, #facc15, #fb923c, #ea580c, #facc15);
       background-size: 280% 280%;
-      animation: yellowOrangeFlow 2.2s linear infinite, dhupThak 1.5s ease-in-out infinite;
+      animation: solarFlow 2.2s linear infinite, dhupThak 1.5s ease-in-out infinite;
       color: #140800;
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
@@ -300,8 +293,8 @@
       min-height: 13px;
     }
 
-    /* Different Signal Screen Layout for X2 */
-    .x2-period-strip {
+    /* Period Strip */
+    .x2-period-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -310,181 +303,255 @@
       border-radius: 9px;
       padding: 5px 8px;
       margin-bottom: 7px;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
     }
 
-    .x2-period-code {
+    .x2-period-num {
       font-family: 'Orbitron', sans-serif;
       font-size: 10px;
       font-weight: 900;
       color: #fde047;
     }
 
-    /* Stacked / Split Hybrid Feature Banner */
-    .x2-signal-banner {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(234, 88, 12, 0.22));
-      border: 1.5px solid #facc15;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.35), inset 0 0 12px rgba(251, 146, 60, 0.2);
-      border-radius: 12px;
-      padding: 8px 10px;
+    /* Wingo Color + Size Signal Box */
+    .x2-wingo-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
       margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
-    .x2-sig-label {
-      display: block;
-      font-size: 9px;
-      font-weight: 800;
-      color: #fed7aa;
-      margin-bottom: 2px;
-    }
-
-    .x2-sig-main {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 22px;
-      font-weight: 900;
-      line-height: 1.1;
-      animation: textSolarGlow 1.5s ease-in-out infinite;
-    }
-
-    .x2-num-pill {
-      background: #120802;
-      border: 1.5px solid #fb923c;
-      box-shadow: 0 0 14px rgba(251, 146, 60, 0.55);
-      border-radius: 10px;
-      padding: 5px 11px;
+    .x2-size-card {
+      background: linear-gradient(145deg, #1f1206, #0d0702);
+      border: 1.5px solid #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.35);
+      border-radius: 11px;
+      padding: 7px 6px;
       text-align: center;
     }
 
-    .x2-num-lbl {
+    .x2-color-card {
+      background: linear-gradient(145deg, #1f1206, #0d0702);
+      border: 1.5px solid #fb923c;
+      box-shadow: 0 0 15px rgba(251, 146, 60, 0.35);
+      border-radius: 11px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .x2-mini-lbl {
       display: block;
       font-size: 8.5px;
       font-weight: 800;
-      color: #fde047;
+      color: #fed7aa;
+      margin-bottom: 3px;
     }
 
-    .x2-num-big {
+    .x2-size-val {
       font-family: 'Orbitron', sans-serif;
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 900;
-      line-height: 1.05;
-      animation: textSolarGlow 1.5s ease-in-out infinite;
+      animation: textPulseLight 1.5s ease-in-out infinite;
     }
 
-    .x2-conf-card {
+    .x2-color-badge {
+      display: inline-block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.6px;
+    }
+
+    .col-red {
+      background: rgba(239, 68, 68, 0.25);
+      color: #f87171;
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+    }
+
+    .col-green {
+      background: rgba(34, 197, 94, 0.25);
+      color: #4ade80;
+      border: 1.5px solid #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.65);
+    }
+
+    .col-violet {
+      background: rgba(168, 85, 247, 0.28);
+      color: #e879f9;
+      border: 1.5px solid #a855f7;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.65);
+    }
+
+    /* 0 - 9 Wingo Number Grid */
+    .x2-num-grid-box {
       background: #130a04;
-      border: 1.5px solid rgba(251, 146, 60, 0.65);
-      border-radius: 10px;
-      padding: 7px 9px;
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 11px;
+      padding: 7px;
       margin-bottom: 7px;
     }
 
-    .x2-conf-head {
+    .x2-grid-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
+      color: #fed7aa;
       margin-bottom: 5px;
+      padding: 0 2px;
     }
 
-    .x2-conf-val {
+    .x2-picked-num {
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
       font-weight: 900;
-      animation: textSolarGlow 1.5s ease-in-out infinite;
+      color: #fde047;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
     }
 
-    .x2-track {
+    .x2-num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .x2-n-cell {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      padding: 4px 0;
+      border-radius: 6px;
+      background: #090502;
+      color: #cbd5e1;
+      border: 1px solid rgba(251, 146, 60, 0.25);
+    }
+
+    .x2-n-cell.active {
+      background: linear-gradient(135deg, #facc15, #fb923c);
+      color: #120700;
+      border-color: #fde047;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+      transform: scale(1.05);
+    }
+
+    /* Confidence */
+    .x2-conf-box {
+      background: #130a04;
+      border: 1.5px solid rgba(251, 146, 60, 0.6);
+      border-radius: 10px;
+      padding: 6px 9px;
+      margin-bottom: 7px;
+    }
+
+    .x2-conf-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .x2-conf-top strong {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      animation: textPulseLight 1.5s ease-in-out infinite;
+    }
+
+    .x2-bar {
       width: 100%;
-      height: 7px;
+      height: 6px;
       background: #070301;
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .x2-fill {
+    .x2-bar-fill {
       height: 100%;
       width: 93%;
       background: linear-gradient(90deg, #ea580c, #fb923c, #facc15, #fde047);
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
+    /* History + 30s Timer */
     .x2-hist-box {
       background: #130a04;
       border: 1.5px solid rgba(250, 204, 21, 0.62);
-      box-shadow: 0 0 16px rgba(251, 146, 60, 0.25);
       border-radius: 11px;
-      padding: 8px;
+      padding: 7px;
     }
 
-    .x2-hist-head {
+    .x2-hist-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       padding: 0 2px;
     }
 
-    .x2-timer-box {
+    .x2-timer {
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       color: #fde047;
       background: rgba(234, 88, 12, 0.25);
       border: 1.5px solid #facc15;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
-      padding: 2px 9px;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+      padding: 2px 8px;
       border-radius: 8px;
       line-height: 1.1;
       animation: dhupThak 1.4s ease-in-out infinite;
     }
 
-    .x2-hist-list {
+    .x2-rows {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3.5px;
     }
 
-    .x2-hist-item {
+    .x2-row {
       background: #0a0502;
-      border: 1px solid rgba(251, 146, 60, 0.3);
+      border: 1px solid rgba(251, 146, 60, 0.28);
       border-radius: 7px;
-      padding: 5px 7px;
+      padding: 4.5px 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 900;
       gap: 4px;
     }
 
-    .x2-hist-period {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      color: #fde68a;
+    .x2-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 4px;
     }
 
-    .x2-hist-num {
+    .x2-row-num {
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
       color: #facc15;
-      text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
     }
   </style>
 </head>
 <body>
 
   <canvas id="hackBg"></canvas>
-  <div class="solar-overlay"></div>
+  <div class="x2-bg-glow"></div>
 
   <template id="x2LogoTpl">
     <svg class="x2-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -503,71 +570,82 @@
     </svg>
   </template>
 
+  <!-- Movable Floating ST TEAM Bubble -->
   <div class="x2-bubble" id="x2Bubble">
     <div class="x2-bubble-inner" id="x2BubbleLogo"></div>
   </div>
 
+  <!-- Movable Color-Trading X2 Panel -->
   <div class="x2-panel" id="x2Panel">
-    <div class="x2-panel-inner">
+    <div class="x2-panel-body">
 
-      <div class="x2-top" id="x2DragHead">
+      <!-- Drag Handle -->
+      <div class="x2-head" id="x2DragHead">
         <div class="x2-brand">
           <div class="x2-mini-ring">
             <div class="x2-mini-core" id="x2HeadLogo"></div>
           </div>
-          <div class="x2-brand-name">ST-TEAM-X2</div>
+          <div class="x2-title">ST-TEAM-X2</div>
         </div>
-        <div class="x2-controls">
-          <span class="x2-live-pill">● LIVE</span>
-          <button class="x2-hide-btn" onclick="toggleX2Panel()">HIDE</button>
+        <div class="x2-head-right">
+          <span class="x2-live">● WINGO</span>
+          <button class="x2-hide" onclick="toggleX2Panel()">HIDE</button>
         </div>
       </div>
 
-      <!-- Distinct X2 Access Key Screen -->
-      <div id="x2LockScreen" class="x2-lock-wrap">
-        <div class="x2-lock-banner">SOLAR CORE • KEY ACCESS</div>
-        <div class="x2-input-row">
+      <!-- Password Screen -->
+      <div id="x2LockScreen" class="x2-lock">
+        <div class="x2-lock-tag">COLOR SIGNAL • ACCESS KEY</div>
+        <div class="x2-key-wrap">
           <span>🔑</span>
-          <input type="password" id="x2PassInput" class="x2-input" placeholder="Enter Password" />
+          <input type="password" id="x2PassInput" class="x2-key-in" placeholder="Enter Password" />
         </div>
-        <button class="x2-unlock-btn" onclick="unlockX2Panel()">🔥 ACTIVATE X2</button>
+        <button class="x2-act-btn" onclick="unlockX2Panel()">⚡ ACTIVATE X2</button>
         <div class="x2-err" id="x2Err"></div>
       </div>
 
-      <!-- Distinct X2 Active Signal Screen -->
+      <!-- Active Wingo Color Signal Screen -->
       <div id="x2SignalScreen" class="hidden">
-        <div class="x2-period-strip">
+        <div class="x2-period-bar">
           <span style="color:#fdba74;">PERIOD</span>
-          <span class="x2-period-code" id="x2PeriodVal">20261210100052048</span>
+          <span class="x2-period-num" id="x2PeriodVal">20261210100052048</span>
         </div>
 
-        <div class="x2-signal-banner">
-          <div>
-            <span class="x2-sig-label">ACTIVE SIGNAL</span>
-            <div class="x2-sig-main" id="x2SigVal">SMALL ▼</div>
+        <div class="x2-wingo-top">
+          <div class="x2-size-card">
+            <span class="x2-mini-lbl">SIZE SIGNAL</span>
+            <div class="x2-size-val" id="x2SizeVal">SMALL</div>
           </div>
-          <div class="x2-num-pill">
-            <span class="x2-num-lbl">NUMBER</span>
-            <div class="x2-num-big" id="x2NumVal">3</div>
+          <div class="x2-color-card">
+            <span class="x2-mini-lbl">COLOR SIGNAL</span>
+            <span class="x2-color-badge col-red" id="x2ColorBadge">RED</span>
           </div>
         </div>
 
-        <div class="x2-conf-card">
-          <div class="x2-conf-head">
-            <span>SIGNAL ACCURACY</span>
-            <span class="x2-conf-val" id="x2ConfVal">93%</span>
+        <div class="x2-num-grid-box">
+          <div class="x2-grid-top">
+            <span>TARGET NUMBER</span>
+            <span class="x2-picked-num" id="x2TargetNum">2</span>
           </div>
-          <div class="x2-track">
-            <div class="x2-fill" id="x2ConfBar"></div>
+          <div class="x2-num-grid" id="x2NumGrid"></div>
+        </div>
+
+        <div class="x2-conf-box">
+          <div class="x2-conf-top">
+            <span>ACCURACY</span>
+            <strong id="x2ConfVal">93%</strong>
+          </div>
+          <div class="x2-bar">
+            <div class="x2-bar-fill" id="x2ConfBar"></div>
           </div>
         </div>
 
         <div class="x2-hist-box">
-          <div class="x2-hist-head">
-            <span>RECENT ROUNDS</span>
-            <span class="x2-timer-box" id="x2Countdown">30s</span>
+          <div class="x2-hist-top">
+            <span>COLOR HISTORY</span>
+            <span class="x2-timer" id="x2Countdown">30s</span>
           </div>
-          <div class="x2-hist-list" id="x2HistRows"></div>
+          <div class="x2-rows" id="x2HistRows"></div>
         </div>
       </div>
 
@@ -590,17 +668,35 @@
       return `${y}${m}${day}10005${String(serialNum).padStart(4, '0')}`;
     }
 
+    function getWingoColor(num) {
+      if (num === 0 || num === 5) return { name: 'VIOLET', hex: '#c084fc', cls: 'col-violet' };
+      if (num % 2 === 0) return { name: 'RED', hex: '#f87171', cls: 'col-red' };
+      return { name: 'GREEN', hex: '#4ade80', cls: 'col-green' };
+    }
+
     let x2History = [
-      { period: makeX2Period(2047), pick: 'SMALL', st: 'WIN', num: '2' },
-      { period: makeX2Period(2046), pick: 'BIG', st: 'WIN', num: '8' },
-      { period: makeX2Period(2045), pick: 'SMALL', st: 'WIN', num: '4' },
-      { period: makeX2Period(2044), pick: 'BIG', st: 'WIN', num: '7' }
+      { period: makeX2Period(2047), pick: 'SMALL', num: 2, st: 'WIN' },
+      { period: makeX2Period(2046), pick: 'BIG', num: 8, st: 'WIN' },
+      { period: makeX2Period(2045), pick: 'SMALL', num: 4, st: 'WIN' },
+      { period: makeX2Period(2044), pick: 'BIG', num: 7, st: 'WIN' }
     ];
+
+    function buildNumGrid() {
+      const grid = document.getElementById('x2NumGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i <= 9; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'x2-n-cell';
+        cell.id = `x2Cell_${i}`;
+        cell.textContent = String(i);
+        grid.appendChild(cell);
+      }
+    }
 
     function startX2Matrix() {
       const canvas = document.getElementById('hackBg');
       const ctx = canvas.getContext('2d');
-      const chars = '01STX2#93%BIGSMALL<>/{}$@';
+      const chars = '01STX2WINGO#93%REDGREENVIOLET';
       const fontSize = 13;
       let columns = 0;
       let drops = [];
@@ -664,24 +760,25 @@
     }
 
     function calcX2Signal(n) {
-      const nextNum = (n * 6 + 3) % 10;
-      const pick = nextNum >= 5 ? 'BIG' : 'SMALL';
+      const num = (n * 6 + 2) % 10;
+      const pick = num >= 5 ? 'BIG' : 'SMALL';
+      const colInfo = getWingoColor(num);
       const conf = 87 + ((n * 2) % 10);
-      return { pick, nextNum, conf };
+      return { pick, num, colInfo, conf };
     }
 
     function renderX2History() {
       const wrap = document.getElementById('x2HistRows');
       wrap.innerHTML = '';
       x2History.slice(0, 4).forEach(item => {
+        const c = getWingoColor(item.num);
         const div = document.createElement('div');
-        div.className = 'x2-hist-item';
-        const col = item.pick === 'BIG' ? '#fde047' : '#fb923c';
+        div.className = 'x2-row';
         div.innerHTML = `
-          <span class="x2-hist-period">${item.period}</span>
-          <span style="color:${col};">${item.pick}</span>
+          <span style="color:#fde68a;font-family:Orbitron,sans-serif;font-size:8.5px;">${item.period}</span>
+          <span style="color:${c.hex};"><span class="x2-dot" style="background:${c.hex};"></span>${c.name}</span>
           <span style="color:#4ade80;">✔ ${item.st}</span>
-          <span class="x2-hist-num">${item.num}</span>
+          <span class="x2-row-num">${item.num}</span>
         `;
         wrap.appendChild(div);
       });
@@ -690,10 +787,22 @@
     function renderX2Current(serialNum) {
       const d = calcX2Signal(serialNum);
       document.getElementById('x2PeriodVal').textContent = makeX2Period(serialNum);
-      document.getElementById('x2SigVal').textContent = d.pick === 'BIG' ? 'BIG ▲' : 'SMALL ▼';
-      document.getElementById('x2NumVal').textContent = String(d.nextNum);
+      document.getElementById('x2SizeVal').textContent = d.pick;
+      document.getElementById('x2TargetNum').textContent = String(d.num);
+
+      const badge = document.getElementById('x2ColorBadge');
+      badge.textContent = d.colInfo.name;
+      badge.className = `x2-color-badge ${d.colInfo.cls}`;
+
       document.getElementById('x2ConfVal').textContent = `${d.conf}%`;
       document.getElementById('x2ConfBar').style.width = `${d.conf}%`;
+
+      for (let i = 0; i <= 9; i++) {
+        const cell = document.getElementById(`x2Cell_${i}`);
+        if (cell) {
+          cell.className = i === d.num ? 'x2-n-cell active' : 'x2-n-cell';
+        }
+      }
     }
 
     function runX2Engine() {
@@ -714,8 +823,8 @@
           x2History.unshift({
             period: makeX2Period(oldNum),
             pick: oldSig.pick,
-            st: 'WIN',
-            num: String(oldSig.nextNum)
+            num: oldSig.num,
+            st: 'WIN'
           });
           if (x2History.length > 6) x2History.pop();
         }
@@ -783,6 +892,7 @@
     (function initX2() {
       startX2Matrix();
       mountX2Logos();
+      buildNumGrid();
 
       const bubble = document.getElementById('x2Bubble');
       const panel = document.getElementById('x2Panel');
@@ -793,8 +903,8 @@
 
       bubble.setXY(14, 65);
       panel.setXY(
-        Math.max(9, (window.innerWidth - panel.offsetWidth) / 2),
-        Math.max(9, (window.innerHeight - panel.offsetHeight) / 2)
+        Math.max(8, (window.innerWidth - panel.offsetWidth) / 2),
+        Math.max(8, (window.innerHeight - panel.offsetHeight) / 2)
       );
 
       if (localStorage.getItem('st_x2_unlocked') === '1') {
