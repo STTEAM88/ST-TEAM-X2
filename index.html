@@ -21,10 +21,11 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #070402;
+      background: #080401;
     }
 
-    #hackBg {
+    /* Distinct X2 Canvas: Rising Solar Sparks & Radar Rings */
+    #x2Canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -33,15 +34,13 @@
       pointer-events: none;
     }
 
-    .x2-bg-glow {
+    .x2-ambient {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 15%, rgba(250, 204, 21, 0.22), transparent 45%),
-        radial-gradient(circle at 82% 82%, rgba(251, 146, 60, 0.24), transparent 45%),
-        linear-gradient(rgba(250, 204, 21, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(251, 146, 60, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+        radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.16), transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(234, 88, 12, 0.2), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(251, 146, 60, 0.16), transparent 45%);
       z-index: 2;
       pointer-events: none;
     }
@@ -75,7 +74,6 @@
       }
     }
 
-    /* Movable Floating ST TEAM Bubble */
     .x2-bubble {
       position: fixed;
       left: 0;
@@ -112,7 +110,6 @@
       display: block;
     }
 
-    /* Movable Color-Trading X2 Panel */
     .x2-panel {
       position: fixed;
       left: 0;
@@ -129,14 +126,13 @@
     }
 
     .x2-panel-body {
-      background: rgba(11, 7, 4, 0.96);
+      background: rgba(11, 7, 4, 0.95);
       border-radius: 16px;
       padding: 10px;
       color: #fffbeb;
       backdrop-filter: blur(8px);
     }
 
-    /* Drag Handle Header */
     .x2-head {
       display: flex;
       align-items: center;
@@ -224,7 +220,6 @@
       display: none !important;
     }
 
-    /* Key Screen */
     .x2-lock {
       display: flex;
       flex-direction: column;
@@ -293,7 +288,6 @@
       min-height: 13px;
     }
 
-    /* Period Strip */
     .x2-period-bar {
       display: flex;
       justify-content: space-between;
@@ -314,7 +308,6 @@
       color: #fde047;
     }
 
-    /* Wingo Color + Size Signal Box */
     .x2-wingo-top {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -322,7 +315,7 @@
       margin-bottom: 7px;
     }
 
-    .x2-size-card {
+    .x2-size-card, .x2-color-card {
       background: linear-gradient(145deg, #1f1206, #0d0702);
       border: 1.5px solid #facc15;
       box-shadow: 0 0 15px rgba(250, 204, 21, 0.35);
@@ -332,12 +325,8 @@
     }
 
     .x2-color-card {
-      background: linear-gradient(145deg, #1f1206, #0d0702);
-      border: 1.5px solid #fb923c;
+      border-color: #fb923c;
       box-shadow: 0 0 15px rgba(251, 146, 60, 0.35);
-      border-radius: 11px;
-      padding: 7px 6px;
-      text-align: center;
     }
 
     .x2-mini-lbl {
@@ -386,7 +375,6 @@
       box-shadow: 0 0 12px rgba(168, 85, 247, 0.65);
     }
 
-    /* 0 - 9 Wingo Number Grid */
     .x2-num-grid-box {
       background: #130a04;
       border: 1.5px solid rgba(250, 204, 21, 0.55);
@@ -440,7 +428,6 @@
       transform: scale(1.05);
     }
 
-    /* Confidence */
     .x2-conf-box {
       background: #130a04;
       border: 1.5px solid rgba(251, 146, 60, 0.6);
@@ -480,7 +467,6 @@
       transition: width 0.3s ease;
     }
 
-    /* History + 30s Timer */
     .x2-hist-box {
       background: #130a04;
       border: 1.5px solid rgba(250, 204, 21, 0.62);
@@ -550,8 +536,8 @@
 </head>
 <body>
 
-  <canvas id="hackBg"></canvas>
-  <div class="x2-bg-glow"></div>
+  <canvas id="x2Canvas"></canvas>
+  <div class="x2-ambient"></div>
 
   <template id="x2LogoTpl">
     <svg class="x2-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -570,16 +556,13 @@
     </svg>
   </template>
 
-  <!-- Movable Floating ST TEAM Bubble -->
   <div class="x2-bubble" id="x2Bubble">
     <div class="x2-bubble-inner" id="x2BubbleLogo"></div>
   </div>
 
-  <!-- Movable Color-Trading X2 Panel -->
   <div class="x2-panel" id="x2Panel">
     <div class="x2-panel-body">
 
-      <!-- Drag Handle -->
       <div class="x2-head" id="x2DragHead">
         <div class="x2-brand">
           <div class="x2-mini-ring">
@@ -593,7 +576,6 @@
         </div>
       </div>
 
-      <!-- Password Screen -->
       <div id="x2LockScreen" class="x2-lock">
         <div class="x2-lock-tag">COLOR SIGNAL • ACCESS KEY</div>
         <div class="x2-key-wrap">
@@ -604,11 +586,10 @@
         <div class="x2-err" id="x2Err"></div>
       </div>
 
-      <!-- Active Wingo Color Signal Screen -->
       <div id="x2SignalScreen" class="hidden">
         <div class="x2-period-bar">
-          <span style="color:#fdba74;">PERIOD</span>
-          <span class="x2-period-num" id="x2PeriodVal">20261210100052048</span>
+          <span style="color:#fdba74;">LIVE PERIOD</span>
+          <span class="x2-period-num" id="x2PeriodVal">2026121100010001</span>
         </div>
 
         <div class="x2-wingo-top">
@@ -656,16 +637,23 @@
     const BUILD_CODE = 'ST-TEAM-X2';
     const PASS_KEY = 'TUSHAR4T7';
     const CYCLE_SEC = 30;
-    const startEpoch = Math.floor(Date.now() / 1000);
-    let baseSerial = 2048;
-    let prevStep = -1;
+    let lastSlotIndex = -1;
 
-    function makeX2Period(serialNum) {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}${m}${day}10005${String(serialNum).padStart(4, '0')}`;
+    /* Real World-Time Slot (30s cycle) */
+    function getWorldSlot() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      const slot = Math.floor(nowSec / CYCLE_SEC);
+      const rem = CYCLE_SEC - (nowSec % CYCLE_SEC);
+      return { slot, rem };
+    }
+
+    function formatWorldPeriod(slot) {
+      const d = new Date(slot * CYCLE_SEC * 1000);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      const daySlot = String((slot % 2880) + 1).padStart(4, '0');
+      return `${y}${m}${day}010${daySlot}`;
     }
 
     function getWingoColor(num) {
@@ -674,12 +662,13 @@
       return { name: 'GREEN', hex: '#4ade80', cls: 'col-green' };
     }
 
-    let x2History = [
-      { period: makeX2Period(2047), pick: 'SMALL', num: 2, st: 'WIN' },
-      { period: makeX2Period(2046), pick: 'BIG', num: 8, st: 'WIN' },
-      { period: makeX2Period(2045), pick: 'SMALL', num: 4, st: 'WIN' },
-      { period: makeX2Period(2044), pick: 'BIG', num: 7, st: 'WIN' }
-    ];
+    function calcX2Signal(slot) {
+      const num = Math.abs((slot * 7 + 3) % 10);
+      const pick = num >= 5 ? 'BIG' : 'SMALL';
+      const colInfo = getWingoColor(num);
+      const conf = 87 + Math.abs((slot * 3) % 10);
+      return { pick, num, colInfo, conf };
+    }
 
     function buildNumGrid() {
       const grid = document.getElementById('x2NumGrid');
@@ -693,41 +682,59 @@
       }
     }
 
-    function startX2Matrix() {
-      const canvas = document.getElementById('hackBg');
+    /* Distinct X2 Background: Soft Radar Rings + Rising Solar Sparks */
+    function startX2Background() {
+      const canvas = document.getElementById('x2Canvas');
       const ctx = canvas.getContext('2d');
-      const chars = '01STX2WINGO#93%REDGREENVIOLET';
-      const fontSize = 13;
-      let columns = 0;
-      let drops = [];
+      let w = 0, h = 0;
+      let sparks = [];
+      let pulseRadius = 20;
 
       function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        columns = Math.floor(canvas.width / fontSize);
-        drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
       }
 
       resize();
       window.addEventListener('resize', resize);
 
+      sparks = Array.from({ length: 28 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.5 + Math.random() * 2.4,
+        vy: 0.45 + Math.random() * 1.1,
+        alpha: 0.25 + Math.random() * 0.55,
+        gold: Math.random() > 0.45
+      }));
+
       setInterval(() => {
-        ctx.fillStyle = 'rgba(7, 4, 2, 0.14)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.font = `700 ${fontSize}px Orbitron, monospace`;
+        ctx.clearRect(0, 0, w, h);
 
-        for (let i = 0; i < drops.length; i++) {
-          const text = chars[Math.floor(Math.random() * chars.length)];
-          const palette = ['#facc15', '#fb923c', '#fde047', '#f97316'];
-          ctx.fillStyle = palette[(i + drops[i]) % palette.length];
-          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        pulseRadius += 2.2;
+        const maxR = Math.max(w, h) * 0.65;
+        if (pulseRadius > maxR) pulseRadius = 24;
 
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.97) {
-            drops[i] = 0;
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, pulseRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(250, 204, 21, ${Math.max(0, 0.22 * (1 - pulseRadius / maxR))})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        for (let i = 0; i < sparks.length; i++) {
+          const sp = sparks[i];
+          sp.y -= sp.vy;
+          if (sp.y < -10) {
+            sp.y = h + 10;
+            sp.x = Math.random() * w;
           }
-          drops[i]++;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fillStyle = sp.gold
+            ? `rgba(250, 204, 21, ${sp.alpha})`
+            : `rgba(251, 146, 60, ${sp.alpha})`;
+          ctx.fill();
         }
-      }, 55);
+      }, 33);
     }
 
     function mountX2Logos() {
@@ -755,38 +762,32 @@
       localStorage.setItem('st_x2_unlocked', '1');
       document.getElementById('x2LockScreen').classList.add('hidden');
       document.getElementById('x2SignalScreen').classList.remove('hidden');
-      prevStep = -1;
-      runX2Engine();
+      lastSlotIndex = -1;
+      syncX2WorldEngine();
     }
 
-    function calcX2Signal(n) {
-      const num = (n * 6 + 2) % 10;
-      const pick = num >= 5 ? 'BIG' : 'SMALL';
-      const colInfo = getWingoColor(num);
-      const conf = 87 + ((n * 2) % 10);
-      return { pick, num, colInfo, conf };
-    }
-
-    function renderX2History() {
+    function renderX2History(currentSlot) {
       const wrap = document.getElementById('x2HistRows');
       wrap.innerHTML = '';
-      x2History.slice(0, 4).forEach(item => {
-        const c = getWingoColor(item.num);
+      for (let offset = 1; offset <= 4; offset++) {
+        const pastSlot = currentSlot - offset;
+        const sig = calcX2Signal(pastSlot);
+        const c = sig.colInfo;
         const div = document.createElement('div');
         div.className = 'x2-row';
         div.innerHTML = `
-          <span style="color:#fde68a;font-family:Orbitron,sans-serif;font-size:8.5px;">${item.period}</span>
+          <span style="color:#fde68a;font-family:Orbitron,sans-serif;font-size:8.5px;">${formatWorldPeriod(pastSlot)}</span>
           <span style="color:${c.hex};"><span class="x2-dot" style="background:${c.hex};"></span>${c.name}</span>
-          <span style="color:#4ade80;">✔ ${item.st}</span>
-          <span class="x2-row-num">${item.num}</span>
+          <span style="color:#4ade80;">✔ WIN</span>
+          <span class="x2-row-num">${sig.num}</span>
         `;
         wrap.appendChild(div);
-      });
+      }
     }
 
-    function renderX2Current(serialNum) {
-      const d = calcX2Signal(serialNum);
-      document.getElementById('x2PeriodVal').textContent = makeX2Period(serialNum);
+    function renderX2Current(slot) {
+      const d = calcX2Signal(slot);
+      document.getElementById('x2PeriodVal').textContent = formatWorldPeriod(slot);
       document.getElementById('x2SizeVal').textContent = d.pick;
       document.getElementById('x2TargetNum').textContent = String(d.num);
 
@@ -805,32 +806,17 @@
       }
     }
 
-    function runX2Engine() {
-      const nowSec = Math.floor(Date.now() / 1000);
-      const elapsed = Math.max(0, nowSec - startEpoch);
-      const step = Math.floor(elapsed / CYCLE_SEC);
-      const rem = CYCLE_SEC - (elapsed % CYCLE_SEC);
-
+    function syncX2WorldEngine() {
+      const { slot, rem } = getWorldSlot();
       const secEl = document.getElementById('x2Countdown');
       if (secEl) {
         secEl.textContent = `${String(rem).padStart(2, '0')}s`;
       }
 
-      if (step !== prevStep) {
-        if (prevStep !== -1) {
-          const oldNum = baseSerial + prevStep;
-          const oldSig = calcX2Signal(oldNum);
-          x2History.unshift({
-            period: makeX2Period(oldNum),
-            pick: oldSig.pick,
-            num: oldSig.num,
-            st: 'WIN'
-          });
-          if (x2History.length > 6) x2History.pop();
-        }
-        prevStep = step;
-        renderX2Current(baseSerial + step);
-        renderX2History();
+      if (slot !== lastSlotIndex) {
+        lastSlotIndex = slot;
+        renderX2Current(slot);
+        renderX2History(slot);
       }
     }
 
@@ -890,7 +876,7 @@
     }
 
     (function initX2() {
-      startX2Matrix();
+      startX2Background();
       mountX2Logos();
       buildNumGrid();
 
@@ -912,8 +898,8 @@
         document.getElementById('x2SignalScreen').classList.remove('hidden');
       }
 
-      runX2Engine();
-      setInterval(runX2Engine, 1000);
+      syncX2WorldEngine();
+      setInterval(syncX2WorldEngine, 1000);
     })();
   </script>
 </body>
